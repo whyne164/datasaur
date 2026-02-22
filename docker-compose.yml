@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:15
+    container_name: fire_db
+    environment:
+      POSTGRES_USER: fire
+      POSTGRES_PASSWORD: fire
+      POSTGRES_DB: fire_db
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    container_name: fire_backend
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://fire:fire@db:5432/fire_db
